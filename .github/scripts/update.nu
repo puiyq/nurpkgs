@@ -32,6 +32,7 @@ def "main update" [target: string] {
 
     ^git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -am $message
     ^git push origin $branch
+    ^gh workflow run build.yml --ref $branch
 
     if (^gh pr list --head $branch --json number | from json | is-empty) {
         ^gh pr create --head $branch --fill

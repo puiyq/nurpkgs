@@ -39,3 +39,20 @@ jobs:
 
       - name: Trigger NUR update
         run: curl -XPOST "https://nur-update.nix-community.org/update?repo=puiyq"
+
+  # update.yml dispatches this workflow on automated/update-* branches
+  merge:
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      && github.actor == 'github-actions[bot]'
+      && startsWith(github.ref_name, 'automated/update-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the update PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$GITHUB_SHA"
