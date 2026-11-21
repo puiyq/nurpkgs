@@ -51,7 +51,7 @@
 
       flake = {
         lib = import ./lib;
-        nixosModules = import ./nixos-modules { inherit self; };
+        nixosModules = import ./nixos-modules;
         overlays = {
           default = final: _: self.lib.mkPackages inputs.nixpkgs.lib final;
         };
