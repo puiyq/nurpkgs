@@ -117,7 +117,12 @@ flutter.buildFlutterApplication (finalAttrs: {
 
   flutterBuildFlags = [ "--dart-define-from-file=pili_release.json" ];
 
-  extraWrapProgramArgs = "--prefix LD_LIBRARY_PATH : $out/app/pilinara/lib";
+  extraWrapProgramArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "$out/app/pilinara/lib"
+  ];
 
   postInstall = ''
     declare -A sizes=(
