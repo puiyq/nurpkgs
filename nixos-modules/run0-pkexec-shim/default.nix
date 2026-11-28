@@ -1,4 +1,3 @@
-_self:
 {
   pkgs,
   lib,
