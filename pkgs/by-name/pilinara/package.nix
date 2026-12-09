@@ -16,7 +16,7 @@ let
 in
 flutter.buildFlutterApplication (finalAttrs: {
   pname = "pilinara";
-  version = "2.2.0";
+  version = "2.2.1";
 
   passthru.srcInfo = lib.importJSON ./src-info.json;
   pubspecLock = lib.importJSON ./pubspec.lock.json;
