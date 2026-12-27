@@ -5,13 +5,13 @@
 }:
 stdenvNoCC.mkDerivation (_finalAttrs: {
   pname = "uosc-danmaku";
-  version = "0-unstable-2026-12-24";
+  version = "0-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "Tony15246";
     repo = "uosc_danmaku";
-    rev = "b1d98d3de600c9e1ecbad5c50d9b4aaa82afa203";
-    hash = "sha256-67kYXXt++u0RaoLC5PHRMmcRuxnZonB4Dxqcc4rQe+o=";
+    rev = "74cf7a93bd842fbb19032330ac77ff77dfe7a329";
+    hash = "sha256-m6CME3ofTkasdmCgKxnwWrvKEec7BrarcGeMZBrfbqc=";
   };
 
   __structuredAttrs = true;
