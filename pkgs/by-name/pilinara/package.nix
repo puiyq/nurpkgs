@@ -2,7 +2,7 @@
   lib,
   fetchFromGitHub,
   fetchpatch2,
-  flutter347,
+  flutter350,
   buildPackages,
   makeBinaryWrapper,
   makeDesktopItem,
@@ -12,11 +12,11 @@
   webkitgtk_4_1,
 }:
 let
-  flutter = flutter347;
+  flutter = flutter350;
 in
 flutter.buildFlutterApplication (finalAttrs: {
   pname = "pilinara";
-  version = "2.2.1";
+  version = "2.2.2";
 
   passthru.srcInfo = lib.importJSON ./src-info.json;
   pubspecLock = lib.importJSON ./pubspec.lock.json;
